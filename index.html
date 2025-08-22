@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>💌 Гулим</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <style>
+    :root { --pad: 16px; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #fff; }
+    .card { width: min(92vw, 520px); border: 1px solid #e6e6e6; border-radius: 16px; padding: calc(var(--pad) * 1.5); box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+    h1 { font-size: 1.4rem; margin: 0 0 12px; text-align: center; }
+    p.hint { color: #555; text-align: center; margin: 0 0 18px; }
+    input[type=password], button { width: 100%; box-sizing: border-box; padding: 12px; margin: 8px 0; font-size: 1rem; }
+    .msg { display: none; white-space: pre-wrap; line-height: 1.5; padding: 14px; border-radius: 12px; background: #fafafa; border: 1px solid #eee; }
+    .err { color: #c00; text-align: center; min-height: 1.2em; }
+    .footer { text-align:center; color:#888; font-size:.85rem; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Пароль йозин Гулим 💕</h1>
+    <p class="hint">Пароль хар доим сани нма диман, (чичкак)?</p>
+    <input type="password" id="pwd" placeholder="Пароль">
+    <button id="open">Открыть</button>
+    <div id="err" class="err"></div>
+    <div id="result" class="msg"></div>
+    <div class="footer">Эта страница не сохраняет и никуда не отправляет ваш пароль.</div>
+  </div>
+
+  <!-- СЮДА ВСТАВЬТЕ ЗАШИФРОВАННЫЙ БЛОК ИЗ encryptor.html -->
+  <script id="cipher" type="application/json">{"v":1,"alg":"AES-GCM","kdf":"PBKDF2-SHA256","iter":250000,"salt":"F9HJRVzI5Alew/SIuB2hMQ==","iv":"cx9FnOkkWt7488k/","ct":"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"}</script>
+
+<script>
+const te = new TextEncoder();
+const td = new TextDecoder();
+
+function b64decode(str){
+  const bin = atob(str);
+  const bytes = new Uint8Array(bin.length);
+  for (let i=0; i<bin.length; i++){ bytes[i] = bin.charCodeAt(i); }
+  return bytes.buffer;
+}
+
+async function deriveKey(password, salt, iterations=250000){
+  const keyMaterial = await crypto.subtle.importKey(
+    "raw", te.encode(password), {name: "PBKDF2"}, false, ["deriveKey"]
+  );
+  return crypto.subtle.deriveKey(
+    {name: "PBKDF2", salt, iterations, hash: "SHA-256"},
+    keyMaterial,
+    {name: "AES-GCM", length: 256},
+    false,
+    ["decrypt"]
+  );
+}
+
+async function openSecret(){
+  const err = document.getElementById('err');
+  err.textContent = '';
+  const pwd = document.getElementById('pwd').value;
+  if(!pwd){ err.textContent = 'Введите пароль.'; return; }
+
+  try {
+    const raw = document.getElementById('cipher').textContent.trim();
+    const blob = JSON.parse(raw);
+    if(!blob || !blob.v || blob.v !== 1){ err.textContent = 'Сообщение не настроено. Обратитесь к создателю страницы.'; return; }
+
+    const salt = new Uint8Array(b64decode(blob.salt));
+    const iv   = new Uint8Array(b64decode(blob.iv));
+    const ct   = new Uint8Array(b64decode(blob.ct));
+    const key  = await deriveKey(pwd, salt, blob.iter);
+
+    const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv}, key, ct);
+    const text = td.decode(pt);
+
+    const out = document.getElementById('result');
+    out.textContent = text;
+    out.style.display = 'block';
+    document.getElementById('pwd').value='';
+  } catch(e){
+    err.textContent = 'Неверный пароль или повреждённые данные.';
+  }
+}
+
+document.getElementById('open').addEventListener('click', openSecret);
+document.getElementById('pwd').addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter'){ openSecret(); }
+});
+</script>
+</body>
+</html>
